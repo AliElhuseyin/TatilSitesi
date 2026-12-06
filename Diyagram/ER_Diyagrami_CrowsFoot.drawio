@@ -1,0 +1,165 @@
+﻿<mxfile host="app.diagrams.net" modified="2026-11-28T09:15:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="tatil-sitesi-erd" name="Tatil Sitesi ER Diyagrami (Crow's Foot + Kalitim)">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== 1. Daire & Aidat ==================== -->
+        <mxCell id="t_daire" value="Daire&#xa;------------------&#xa;PK DaireID : SERIAL&#xa;   Blok : VARCHAR(10) [UQ]&#xa;   No : INTEGER [UQ]&#xa;   Kat : INTEGER" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=0;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_aidat" value="Aidat&#xa;------------------&#xa;PK AidatID : SERIAL&#xa;FK DaireID : INTEGER&#xa;   Donem : VARCHAR(20)&#xa;   Tutar : NUMERIC(10,2)&#xa;   OdenmeDurumu : BOOLEAN&#xa;   OdenmeTarihi : TIMESTAMP" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="210" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 2. Kalitim 1: Oturan -> AileReisi, Misafir ==================== -->
+        <mxCell id="t_oturan" value="Oturan (Üst Varlık)&#xa;------------------&#xa;PK OturanID : SERIAL&#xa;   Ad : VARCHAR(50)&#xa;   Soyad : VARCHAR(50)&#xa;   Telefon : VARCHAR(20)&#xa;   Tip : VARCHAR(20)&#xa;FK DaireID : INTEGER" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="60" width="210" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="isa_oturan" value="IS-A&#xa;(d)" style="triangle;whiteSpace=wrap;html=1;direction=north;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="435" y="245" width="60" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_ailereisi" value="AileReisi (Alt Varlık)&#xa;------------------&#xa;PK,FK OturanID : INTEGER&#xa;   AileNo : INTEGER&#xa;   Borc : NUMERIC(10,2)" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="290" y="330" width="180" height="105" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_misafir" value="Misafir (Alt Varlık)&#xa;------------------&#xa;PK,FK OturanID : INTEGER&#xa;   GelisTarihi : DATE&#xa;   GidisTarihi : DATE" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="490" y="330" width="180" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 3. Kalitim 2: Mekan -> Fitness, Havuz ==================== -->
+        <mxCell id="t_mekan" value="Mekan (Üst Varlık)&#xa;------------------&#xa;PK MekanID : SERIAL&#xa;   Ad : VARCHAR(100)&#xa;   Tip : VARCHAR(50)" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="60" width="200" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="isa_mekan" value="IS-A&#xa;(d)" style="triangle;whiteSpace=wrap;html=1;direction=north;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="205" width="60" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_fitness" value="Fitness (Alt Varlık)&#xa;------------------&#xa;PK,FK MekanID : INTEGER&#xa;   Aciklama : TEXT&#xa;   AletSayisi : INTEGER" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="860" y="290" width="190" height="105" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_havuz" value="Havuz (Alt Varlık)&#xa;------------------&#xa;PK,FK MekanID : INTEGER&#xa;   Kapasite : INTEGER&#xa;   DerinlikCm : INTEGER" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="290" width="190" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 4. Kullanim, Odeme, Rezervasyon, Personel, Bakim, Servis ==================== -->
+        <mxCell id="t_fitnesskullanim" value="FitnessKullanim&#xa;------------------&#xa;PK KullanimID : SERIAL&#xa;FK MekanID : INTEGER&#xa;FK OturanID : INTEGER&#xa;   Tarih : TIMESTAMP&#xa;   SureDakika : INTEGER&#xa;   Durum : VARCHAR(50)" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="760" y="480" width="200" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_havuzkullanim" value="HavuzKullanim&#xa;------------------&#xa;PK KullanimID : SERIAL&#xa;FK MekanID : INTEGER&#xa;FK OturanID : INTEGER&#xa;   Tarih : TIMESTAMP&#xa;   SureDakika : INTEGER&#xa;   Durum : VARCHAR(50)" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="480" width="200" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_odeme" value="Odeme&#xa;------------------&#xa;PK OdemeID : SERIAL&#xa;FK OturanID : INTEGER&#xa;   Tutar : NUMERIC(10,2)&#xa;   Tarih : TIMESTAMP&#xa;   Tip : VARCHAR(50)" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="490" width="200" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_odemelog" value="OdemeLog&#xa;------------------&#xa;PK LogID : SERIAL&#xa;   OdemeID : INTEGER&#xa;   OturanID : INTEGER&#xa;   Tutar : NUMERIC(10,2)&#xa;   Tarih : TIMESTAMP&#xa;   Aciklama : TEXT" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="690" width="200" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_rezervasyon" value="Rezervasyon&#xa;------------------&#xa;PK RezervasyonID : SERIAL&#xa;FK OturanID : INTEGER&#xa;FK MekanID : INTEGER&#xa;   Baslangic : TIMESTAMP&#xa;   Bitis : TIMESTAMP&#xa;   KisiSayisi : INTEGER&#xa;   Durum : VARCHAR(20)" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="630" y="60" width="220" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_personel" value="Personel&#xa;------------------&#xa;PK PersonelID : SERIAL&#xa;   Ad : VARCHAR(50)&#xa;   Soyad : VARCHAR(50)&#xa;   Gorev : VARCHAR(50)" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="340" y="700" width="190" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_servis" value="Servis&#xa;------------------&#xa;PK ServisID : SERIAL&#xa;FK OturanID : INTEGER&#xa;FK PersonelID : INTEGER&#xa;   Tarih : TIMESTAMP&#xa;   Aciklama : TEXT" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="340" y="510" width="200" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_bakim" value="Bakim&#xa;------------------&#xa;PK BakimID : SERIAL&#xa;FK MekanID : INTEGER&#xa;   Aciklama : TEXT&#xa;   Baslangic : DATE&#xa;   Bitis : DATE" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="60" width="200" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CROW'S FOOT İLİŞKİLER ==================== -->
+        <!-- Daire 1 - 0..N Aidat -->
+        <mxCell id="e_daire_aidat" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_daire" target="t_aidat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Daire 1 - 0..N Oturan -->
+        <mxCell id="e_daire_oturan" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_daire" target="t_oturan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Oturan IS-A Kalitim -->
+        <mxCell id="e_oturan_isa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=2;" edge="1" parent="1" source="t_oturan" target="isa_oturan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_isa_ailereisi" value="1:1 (PK/FK)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=1.5;" edge="1" parent="1" source="isa_oturan" target="t_ailereisi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_isa_misafir" value="1:1 (PK/FK)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=1.5;" edge="1" parent="1" source="isa_oturan" target="t_misafir">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Mekan IS-A Kalitim -->
+        <mxCell id="e_mekan_isa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=2;" edge="1" parent="1" source="t_mekan" target="isa_mekan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_isa_fitness" value="1:1 (PK/FK)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=1.5;" edge="1" parent="1" source="isa_mekan" target="t_fitness">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_isa_havuz" value="1:1 (PK/FK)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=1.5;" edge="1" parent="1" source="isa_mekan" target="t_havuz">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Oturan 1 - 0..N Rezervasyon & Mekan 1 - 0..N Rezervasyon -->
+        <mxCell id="e_oturan_rez" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_oturan" target="t_rezervasyon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mekan_rez" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_mekan" target="t_rezervasyon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Mekan 1 - 0..N Bakim -->
+        <mxCell id="e_mekan_bakim" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_mekan" target="t_bakim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Fitness 1 - 0..N FitnessKullanim & Oturan 1 - 0..N FitnessKullanim -->
+        <mxCell id="e_fit_fitkul" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_fitness" target="t_fitnesskullanim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_otu_fitkul" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_oturan" target="t_fitnesskullanim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Havuz 1 - 0..N HavuzKullanim & Oturan 1 - 0..N HavuzKullanim -->
+        <mxCell id="e_hav_havkul" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_havuz" target="t_havuzkullanim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_otu_havkul" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_oturan" target="t_havuzkullanim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Oturan 1 - 0..N Odeme & Odeme -> OdemeLog (Trigger) -->
+        <mxCell id="e_otu_odeme" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_oturan" target="t_odeme">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_odeme_log" value="Trigger Log" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="t_odeme" target="t_odemelog">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Oturan 1 - 0..N Servis & Personel 1 - 0..N Servis -->
+        <mxCell id="e_otu_servis" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_oturan" target="t_servis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_per_servis" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="t_personel" target="t_servis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
